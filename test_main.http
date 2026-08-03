@@ -1,11 +1,46 @@
-# Test your FastAPI endpoints
-
+# 浏览器聊天页
 GET http://127.0.0.1:8000/
-Accept: application/json
+Accept: text/html
 
 ###
 
-GET http://127.0.0.1:8000/hello/User
-Accept: application/json
+# Responses API — 非流式
+POST http://127.0.0.1:8000/v1/responses
+Content-Type: application/json
+
+{
+  "model": "deepseek-v4-flash",
+  "instructions": "你是一个简洁的助手。",
+  "input": [
+    {
+      "type": "message",
+      "role": "user",
+      "content": [{"type": "input_text", "text": "用一句话介绍你自己"}]
+    }
+  ]
+}
 
 ###
+
+# Responses API — 流式（SSE，无 [DONE]，以 response.completed 结束）
+POST http://127.0.0.1:8000/v1/responses
+Content-Type: application/json
+
+{
+  "instructions": "你是乐于助人的助手。",
+  "input": "从 1 数到 5",
+  "stream": true
+}
+
+###
+
+# 兼容旧接口（内部转换为 Responses API 调用）
+POST http://127.0.0.1:8000/v1/chat/completions
+Content-Type: application/json
+
+{
+  "messages": [
+    {"role": "user", "content": "你好"}
+  ],
+  "stream": false
+}
