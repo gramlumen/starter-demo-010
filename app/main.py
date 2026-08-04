@@ -50,8 +50,10 @@ def load_dotenv(path: str | os.PathLike[str] = ".env") -> None:
 
 load_dotenv(BASE_DIR.parent / ".env")
 
-API_KEY = os.getenv("DEEPSEEK_API_KEY") or os.getenv("API_KEY")
-BASE_URL = os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com")
+# API_KEY = os.getenv("DEEPSEEK_API_KEY") or os.getenv("API_KEY")
+API_KEY = os.getenv("API_KEY")
+# BASE_URL = os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com")
+BASE_URL = os.getenv("DEEPSEEK_BASE_URL", "https://token.sensenova.cn/v1")
 DEFAULT_MODEL = os.getenv("DEEPSEEK_MODEL", "deepseek-v4-flash")
 
 
